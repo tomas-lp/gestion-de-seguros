@@ -25,7 +25,7 @@ export default function Home() {
         )}
 
         {!cliente && (
-          <div className='h-full w-2/3 flex flex-col justify-center items-center bg-app-border rounded-md'>
+          <div className='h-full w-[68%] flex flex-col justify-center items-center bg-app-border rounded-md'>
             <span className='text-app-primary opacity-50 font-medium text-xl select-none'>
               Seleccione un cliente
             </span>
@@ -35,7 +35,7 @@ export default function Home() {
         {cliente && servicio && <ServiceInfo servicio={servicio} />}
 
         {cliente && !servicio && (
-          <div className='h-full w-1/3 flex flex-col justify-center items-center bg-app-border rounded-md'>
+          <div className='h-full w-1/3 flex flex-col justify-center items-center bg-app-border rounded-md p-4'>
             <span className='text-app-primary opacity-50 font-medium text-xl select-none'>
               Seleccione un servicio
             </span>
