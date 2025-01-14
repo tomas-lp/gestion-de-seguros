@@ -1,0 +1,44 @@
+{
+    "clientes": [
+        {
+            "id": "1",
+            "nombre": "Martinez, Carlos Alberto"
+        },
+        {
+            "id": "2",
+            "nombre": "Gonzalez, Maria Laura"
+        },
+        {
+            "id": "3",
+            "nombre": "Perez, Juan Carlos"
+        },
+        {
+            "id": "4",
+            "nombre": "Gomez, Maria Laura"
+        },
+        {
+            "id": "5",
+            "nombre": "Rodriguez, Carlos Alberto"
+        },
+        {
+            "id": "6",
+            "nombre": "Gonzalez, Juan Carlos"
+        },
+        {
+            "id": "7",
+            "nombre": "Gomez, Carlos Alberto"
+        },
+        {
+            "id": "8",
+            "nombre": "Rodriguez, Maria Laura"
+        },
+        {
+            "id": "9",
+            "nombre": "Perez, Carlos Alberto"
+        },
+        {
+            "id": "10",
+            "nombre": "Martinez, Maria Laura"
+        }
+    ]
+}
