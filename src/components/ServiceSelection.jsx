@@ -1,7 +1,5 @@
 import { Plus } from 'lucide-react';
-import { clientes } from '../models/clientes.json';
-import { useParams } from 'react-router';
-import { useEffect, useState } from 'react';
+import ServiceCard from './ServiceCard';
 
 export default function ServiceSelection({ cliente, servicio, setServicio }) {
   return (
@@ -21,95 +19,12 @@ export default function ServiceSelection({ cliente, servicio, setServicio }) {
           Agregar Servicio
         </button>
       </div>
-      <div className='flex flex-row space-x-4'>
-        <div className='flex flex-col h-fit justify-start space-y-4 w-full'>
-          <div
-            className={`flex flex-col w-full h-fit justify-start border border-app-border rounded-md space-y-4 p-4 cursor-pointer ${
-              servicio === 1 ? 'bg-app-purple' : 'hover:bg-app-border'
-            }`}
-            onClick={() => setServicio(1)}
-          >
-            <span
-              className={`${
-                servicio === 1 ? 'bg-app-background' : 'bg-app-purple'
-              } w-fit py-1 px-4 rounded-md text-app-primary font-medium text-sm`}
-            >
-              Automovil
-            </span>
-            <div className='flex flex-col space-y-2 text-xs text-app-primary'>
-              <span>
-                <strong>Dominio:</strong> ABC-123
-              </span>
-              <span>
-                <strong>Marca:</strong> Ejemplo
-              </span>
-              <span>
-                <strong>Modelo:</strong> 2015
-              </span>
-              <span>
-                <strong>Contrato desde:</strong> 01/01/2025
-              </span>
-            </div>
-          </div>
-          <div
-            className={`flex flex-col w-full h-fit justify-start border border-app-border rounded-md space-y-4 p-4 cursor-pointer ${
-              servicio === 2
-                ? 'bg-app-pink border-app-pink'
-                : 'hover:bg-app-border'
-            }`}
-            onClick={() => setServicio(2)}
-          >
-            <span
-              className={`${
-                servicio === 2 ? 'bg-app-background' : 'bg-app-pink'
-              } w-fit py-1 px-4 rounded-md text-app-primary font-medium text-sm`}
-            >
-              Motocicleta
-            </span>
-            <div className={`flex flex-col space-y-2 text-xs text-app-primary`}>
-              <span>
-                <strong>Dominio:</strong> ABC-123
-              </span>
-              <span>
-                <strong>Marca:</strong> Ejemplo
-              </span>
-              <span>
-                <strong>Modelo:</strong> 2015
-              </span>
-              <span>
-                <strong>Contrato desde:</strong> 01/01/2025
-              </span>
-            </div>
-          </div>
-          <div
-            className={`flex flex-col w-full h-fit justify-start border border-app-border rounded-md space-y-4 p-4 cursor-pointer ${
-              servicio === 3 ? 'bg-app-purple' : 'hover:bg-app-border'
-            }`}
-            onClick={() => setServicio(3)}
-          >
-            <span
-              className={`${
-                servicio === 3 ? 'bg-app-background' : 'bg-app-purple'
-              } w-fit py-1 px-4 rounded-md text-app-primary font-medium text-sm`}
-            >
-              Automovil
-            </span>
-            <div className='flex flex-col space-y-2 text-xs text-app-primary'>
-              <span>
-                <strong>Dominio:</strong> ABC-123
-              </span>
-              <span>
-                <strong>Marca:</strong> Ejemplo
-              </span>
-              <span>
-                <strong>Modelo:</strong> 2015
-              </span>
-              <span>
-                <strong>Contrato desde:</strong> 01/01/2025
-              </span>
-            </div>
-          </div>
-        </div>
+      <div className='flex flex-col space-y-4 flex-grow overflow-auto'>
+        <ServiceCard tipo='automovil' onClick={() => setServicio(1)} seleccionado={servicio === 1}/>
+        <ServiceCard tipo='motocicleta' onClick={() => setServicio(2)} seleccionado={servicio === 2}/>
+        <ServiceCard tipo='personal' onClick={() => setServicio(3)} seleccionado={servicio === 3}/>
+        <ServiceCard tipo='hogar' onClick={() => setServicio(4)} seleccionado={servicio === 4}/>
+        <ServiceCard tipo='comercio' onClick={() => setServicio(5)} seleccionado={servicio === 5}/>
       </div>
     </div>
   );
