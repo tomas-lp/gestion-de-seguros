@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "segurosapp",
+  "productName": "gestiondeseguros",
   "version": "0.1.0",
-  "identifier": "com.segurosapp.app",
+  "identifier": "com.gestiondeseguros.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -20,7 +20,8 @@
       }
     ],
     "security": {
-      "csp": null
+      "csp": null,
+      "capabilities": []
     }
   },
   "bundle": {

@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-
 import { Plus, Search } from 'lucide-react';
-import { Link } from 'react-router';
 import { clientes } from '../models/clientes.json';
 
 export default function ClientSearch({ cliente, setCliente }) {

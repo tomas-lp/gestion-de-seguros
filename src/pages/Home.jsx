@@ -2,11 +2,16 @@ import { useEffect, useState } from 'react';
 import ClientSearch from '../components/ClientSearch';
 import ServiceInfo from '../components/ServiceInfo';
 import ServiceSelection from '../components/ServiceSelection';
-import { clientes } from '../models/clientes.json';
 
 export default function Home() {
   const [cliente, setCliente] = useState(null);
   const [servicio, setServicio] = useState(null);
+
+  async function test() {
+    console.log(await obtenerClientes());
+  }
+
+  useEffect(() => {test()},[])
 
   useEffect(() => {
     setServicio(null);
