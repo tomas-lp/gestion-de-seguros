@@ -63,16 +63,16 @@ export const actualizarServicio = async (idCliente, idServicio, infoServicio) =>
 
   const servicios = await readJSON(`${idCliente}/servicios.json`);
 
-  if (!servicios[id]) {
+  if (!servicios[idServicio]) {
     return console.log('El servicio no existe');
   }
   
   const servicioActualizado = {
-    ...servicios[id],
+    ...servicios[idServicio],
     ...infoServicio,
   };
 
-  servicios[id] = servicioActualizado;
+  servicios[idServicio] = servicioActualizado;
 
   writeJSON(`${idCliente}/servicios.json`, servicios);
 };
