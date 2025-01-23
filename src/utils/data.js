@@ -3,9 +3,11 @@ import {
   writeTextFile,
   BaseDirectory,
   exists,
+  mkdir
 } from '@tauri-apps/plugin-fs';
 import * as opener from '@tauri-apps/plugin-opener';
 import * as path from '@tauri-apps/api/path';
+import { create } from '@tauri-apps/plugin-fs';
 
 export async function readJSON(fileName) {
   try {
@@ -44,8 +46,34 @@ export async function openFile(fileName) {
   }
 }
 
-export async function fileExists(fileName) {
-  return await exists(`gestion-de-seguros/${fileName}`, {
+export async function fileExists(pathToFile) {
+  return await exists(`gestion-de-seguros/${pathToFile}`, {
     baseDir: BaseDirectory.Document,
   });
+}
+
+export async function createFile(pathToCreate) {
+  const pathArray = pathToCreate.split('/');
+  let checkPath = '';
+  let existsFlag = false;
+
+  for (const [key, value] of pathArray.entries()) {
+    checkPath += `/${value}`;
+
+    existsFlag = await exists(`gestion-de-seguros${checkPath}`, {
+      baseDir: BaseDirectory.Document,
+    });
+
+    if (!existsFlag) { //Si la parte de la ruta no existe, se crea.
+      if(key === pathArray.length - 1 && value.includes('.')) { //Si es el ultimo elemento y contiene una extension, se crea un archivo.
+        await create(`gestion-de-seguros${checkPath}`, {
+          baseDir: BaseDirectory.Document,
+        });
+      } else { //Si no es el ultimo elemento, se crea una carpeta.
+        await mkdir(`gestion-de-seguros${checkPath}`, {
+          baseDir: BaseDirectory.Document,
+        });
+      }
+    }
+  }
 }

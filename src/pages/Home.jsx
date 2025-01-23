@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import ClientSearch from '../components/ClientSearch';
 import ServiceInfo from '../components/ServiceInfo';
 import ServiceSelection from '../components/ServiceSelection';
+import { createFile } from '../utils/data';
+import { obtenerServiciosCliente } from '../data/servicios';
 
 export default function Home() {
   const [cliente, setCliente] = useState(null);
   const [servicio, setServicio] = useState(null);
 
   async function test() {
-    console.log(await obtenerClientes());
+    console.log(await obtenerServiciosCliente(1));
   }
 
   useEffect(() => {test()},[])
