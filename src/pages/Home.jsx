@@ -21,7 +21,7 @@ export default function Home() {
 
   return (
     <div className='bg-app-background w-screen h-screen flex flex-row justify-center items-center'>
-      <div className='w-full h-full max-w-[80%] max-h-[75%] flex flex-row justify-center items-center space-x-4'>
+      <div className='w-full h-full 2xl:max-w-[80%] 2xl:max-h-[75%] max-w-[90%] max-h-[90%] flex flex-row justify-center items-center space-x-4'>
         <ClientSearch cliente={cliente} setCliente={setCliente} />
         {cliente && (
           <ServiceSelection

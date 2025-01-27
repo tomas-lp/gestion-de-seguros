@@ -16,7 +16,9 @@
         "resizable": false,
         "theme":"Light",
         "width": 900,
-        "maximized": true
+        "maximized": true,
+        "minWidth": 1200,
+        "minHeight": 700
       }
     ],
     "security": {
