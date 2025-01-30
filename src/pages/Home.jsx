@@ -10,7 +10,7 @@ export default function Home() {
   const [servicio, setServicio] = useState(null);
 
   async function test() {
-    console.log(await obtenerServiciosCliente(1));
+    console.log('Hey!');
   }
 
   useEffect(() => {test()},[])

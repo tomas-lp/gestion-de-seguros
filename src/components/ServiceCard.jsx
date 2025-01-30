@@ -1,9 +1,9 @@
 import { Car, Bike, User, House, Store } from 'lucide-react';
 
-export default function ServiceCard({ tipo, seleccionado, onClick }) {
+export default function ServiceCard({ servicio, seleccionado, onClick }) {
   return (
     <>
-      {tipo === 'automovil' && (
+      {servicio.tipo === 'automovil' && (
         <div
           className={`flex flex-col w-full h-fit justify-start border rounded-md space-y-4 p-4 select-none cursor-pointer ${
             seleccionado
@@ -12,31 +12,35 @@ export default function ServiceCard({ tipo, seleccionado, onClick }) {
           }`}
           onClick={onClick}
         >
-          <div
-            className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
-              seleccionado ? 'bg-app-background' : 'bg-app-pink'
-            }`}
-          >
-            <Car className='w-6' />
+          <div className='flex flex-row space-x-2 items-center'>
+            <div
+              className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
+                seleccionado ? 'bg-app-background' : 'bg-app-pink'
+              }`}
+            >
+              <Car className='w-6' />
+            </div>
+
+            <span className='font-medium'>Automovil</span>
           </div>
           <div className='flex flex-col space-y-2 text-xs text-app-primary'>
             <span>
-              <strong>Dominio:</strong> ABC-123
+              <strong>Dominio: </strong> {servicio.dominio}
             </span>
             <span>
-              <strong>Marca:</strong> Ejemplo
+              <strong>Marca: </strong> {servicio.marca}
             </span>
             <span>
-              <strong>Modelo:</strong> 2015
+              <strong>Modelo: </strong> {servicio.modelo}
             </span>
             <span>
-              <strong>Contrato desde:</strong> 01/01/2025
+              <strong>Contrato desde: </strong> {servicio.contratoDesde}
             </span>
           </div>
         </div>
       )}
 
-      {tipo === 'motocicleta' && (
+      {servicio.tipo === 'motocicleta' && (
         <div
           className={`flex flex-col w-full h-fit justify-start border rounded-md space-y-4 p-4 select-none cursor-pointer ${
             seleccionado
@@ -45,31 +49,35 @@ export default function ServiceCard({ tipo, seleccionado, onClick }) {
           }`}
           onClick={onClick}
         >
-          <div
-            className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
-              seleccionado ? 'bg-app-background' : 'bg-app-purple'
-            }`}
-          >
-            <Bike className='w-6' />
+          <div className='flex flex-row space-x-2 items-center'>
+            <div
+              className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
+                seleccionado ? 'bg-app-background' : 'bg-app-purple'
+              }`}
+            >
+              <Bike className='w-6' />
+            </div>
+
+            <span className='font-medium'>Motocicleta</span>
           </div>
           <div className='flex flex-col space-y-2 text-xs text-app-primary'>
             <span>
-              <strong>Dominio:</strong> ABC-123
+              <strong>Dominio: </strong> {servicio.dominio}
             </span>
             <span>
-              <strong>Marca:</strong> Ejemplo
+              <strong>Marca: </strong> {servicio.marca}
             </span>
             <span>
-              <strong>Modelo:</strong> 2015
+              <strong>Modelo: </strong> {servicio.modelo}
             </span>
             <span>
-              <strong>Contrato desde:</strong> 01/01/2025
+              <strong>Contrato desde: </strong> {servicio.contratoDesde}
             </span>
           </div>
         </div>
       )}
 
-      {tipo === 'personal' && (
+      {servicio.tipo === 'personal' && (
         <div
           className={`flex flex-col w-full h-fit justify-start border rounded-md space-y-4 p-4 select-none cursor-pointer ${
             seleccionado
@@ -78,31 +86,26 @@ export default function ServiceCard({ tipo, seleccionado, onClick }) {
           }`}
           onClick={onClick}
         >
-          <div
-            className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
-              seleccionado ? 'bg-app-background' : 'bg-app-peach'
-            }`}
-          >
-            <User className='w-6' />
+          <div className='flex flex-row space-x-2 items-center'>
+            <div
+              className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
+                seleccionado ? 'bg-app-background' : 'bg-app-peach'
+              }`}
+            >
+              <User className='w-6' />
+            </div>
+
+            <span className='font-medium'>Personal</span>
           </div>
           <div className='flex flex-col space-y-2 text-xs text-app-primary'>
             <span>
-              <strong>Nombre completo:</strong> Nombre de ejemplo
-            </span>
-            <span>
-              <strong>Documento:</strong> 12345678
-            </span>
-            <span>
-              <strong>Fecha de nacimiento:</strong> 01/01/1990
-            </span>
-            <span>
-              <strong>Contrato desde:</strong> 01/01/2025
+              <strong>Contrato desde:</strong> {servicio.contratoDesde}
             </span>
           </div>
         </div>
       )}
 
-      {tipo === 'hogar' && (
+      {servicio.tipo === 'hogar' && (
         <div
           className={`flex flex-col w-full h-fit justify-start border rounded-md space-y-4 p-4 select-none cursor-pointer ${
             seleccionado
@@ -111,31 +114,26 @@ export default function ServiceCard({ tipo, seleccionado, onClick }) {
           }`}
           onClick={onClick}
         >
-          <div
-            className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
-              seleccionado ? 'bg-app-background' : 'bg-app-blue'
-            }`}
-          >
-            <House className='w-6' />
+          <div className='flex flex-row space-x-2 items-center'>
+            <div
+              className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
+                seleccionado ? 'bg-app-background' : 'bg-app-blue'
+              }`}
+            >
+              <House className='w-6' />
+            </div>
+            
+            <span className='font-medium'>Hogar</span>
           </div>
           <div className='flex flex-col space-y-2 text-xs text-app-primary'>
             <span>
-              <strong>Domicilio:</strong> Domicilio de ejemplo
-            </span>
-            <span>
-              <strong>Ciudad:</strong> Ejemplo
-            </span>
-            <span>
-              <strong>Provincia:</strong> Ejemplo
-            </span>
-            <span>
-              <strong>Contrato desde:</strong> 01/01/2025
+              <strong>Contrato desde:</strong> {servicio.contratoDesde}
             </span>
           </div>
         </div>
       )}
 
-      {tipo === 'comercio' && (
+      {servicio.tipo === 'comercio' && (
         <div
           className={`flex flex-col w-full h-fit justify-start border rounded-md space-y-4 p-4 select-none cursor-pointer ${
             seleccionado
@@ -144,25 +142,20 @@ export default function ServiceCard({ tipo, seleccionado, onClick }) {
           }`}
           onClick={onClick}
         >
-          <div
-            className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
-              seleccionado ? 'bg-app-background' : 'bg-app-red'
-            }`}
-          >
-            <Store className='w-6' />
+          <div className='flex flex-row space-x-2 items-center'>
+            <div
+              className={`w-10 h-10 rounded-full text-app-primary font-medium text-sm flex justify-center items-center ${
+                seleccionado ? 'bg-app-background' : 'bg-app-red'
+              }`}
+            >
+              <Store className='w-6' />
+            </div>
+            
+            <span className='font-medium'>Comercio</span>
           </div>
           <div className='flex flex-col space-y-2 text-xs text-app-primary'>
             <span>
-              <strong>Domicilio:</strong> Domicilio de ejemplo
-            </span>
-            <span>
-              <strong>Ciudad:</strong> Ejemplo
-            </span>
-            <span>
-              <strong>Provincia:</strong> Ejemplo
-            </span>
-            <span>
-              <strong>Contrato desde:</strong> 01/01/2025
+              <strong>Contrato desde:</strong> {servicio.contratoDesde}
             </span>
           </div>
         </div>
