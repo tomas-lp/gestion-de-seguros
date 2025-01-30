@@ -1,4 +1,4 @@
-import { readJSON, writeJSON, fileExists, createFile } from '../utils/data';
+import { readJSON, writeJSON, fileExists, createFile, copyFileToPath, openFile } from '../utils/data';
 
 export const obtenerDocumentosServicio = async (idCliente, idServicio) => {
   try {
@@ -22,12 +22,16 @@ export const obtenerDocumentosServicio = async (idCliente, idServicio) => {
 };
 
 export const agregarDocumento = async (
-  idCliente,
-  idServicio,
+  cliente,
+  servicio,
+  rutaDocumento,
   tipoDocumento,
   infoDocumento
 ) => {
   try {
+    const idCliente = cliente.id;
+    const idServicio = servicio.id;
+
     if (!(await fileExists(`${idCliente}`))) {
       return { error: 'El cliente no existe' };
     }
@@ -36,8 +40,7 @@ export const agregarDocumento = async (
       //Si el archivo no existe, se crea vacio.
       await createFile(`${idCliente}/${idServicio}/documentos.json`);
       await writeJSON(`${idCliente}/${idServicio}/documentos.json`, []);
-    }
-
+    }    
     const documentos = await readJSON(
       `${idCliente}/${idServicio}/documentos.json`
     );
@@ -48,9 +51,16 @@ export const agregarDocumento = async (
       nuevoid = documentos.length;
     }
 
+    const extensionNuevoArchivo = rutaDocumento.split('.')[rutaDocumento.split('.').length - 1];
+    const nombreNuevoArchivo = `${cliente.apellido}-${servicio.tipo}-${tipoDocumento}.${extensionNuevoArchivo}`;
+    const rutaNuevoArchivo = `${idCliente}/${idServicio}/${nuevoid}-${tipoDocumento}/${nombreNuevoArchivo}`;
+
+    await copyFileToPath(rutaDocumento, rutaNuevoArchivo);
+
     const nuevoDocumento = {
       id: nuevoid,
       tipo: tipoDocumento,
+      ruta: rutaNuevoArchivo,
       ...infoDocumento,
     };
 
@@ -67,6 +77,7 @@ export const actualizarDocumento = async (
   idCliente,
   idServicio,
   idDocumento,
+  rutaDocumento,
   infoDocumento
 ) => {
   try {
@@ -88,6 +99,8 @@ export const actualizarDocumento = async (
       return { error: 'El documento no existe' };
     }
 
+    await copyFileToPath(rutaDocumento, documentos[idDocumento].ruta);
+
     const documentoActualizado = {
       ...documentos[idDocumento],
       ...infoDocumento,
@@ -101,3 +114,15 @@ export const actualizarDocumento = async (
     return { error: error };
   }
 };
+
+export const abrirDocumento = async (idCliente, idServicio, idDocumento) => {
+  const documentos = await readJSON(
+    `${idCliente}/${idServicio}/documentos.json`
+  );
+
+  if (!documentos[idDocumento]) {
+    return { error: 'El documento no existe' };
+  }
+
+  await openFile(documentos[idDocumento].ruta);
+}

@@ -7,7 +7,8 @@ import {
 } from '@tauri-apps/plugin-fs';
 import * as opener from '@tauri-apps/plugin-opener';
 import * as path from '@tauri-apps/api/path';
-import { create } from '@tauri-apps/plugin-fs';
+import { create, copyFile } from '@tauri-apps/plugin-fs';
+import { open } from '@tauri-apps/plugin-dialog';
 
 export async function readJSON(fileName) {
   try {
@@ -76,4 +77,18 @@ export async function createFile(pathToCreate) {
       }
     }
   }
+}
+
+export async function selectFileToCopy() {
+  const file = await open({
+    multiple: false,
+    directory: false,
+  });
+  return file
+}
+
+export async function copyFileToPath(fromPath, toPath) {
+  await createFile(toPath);
+
+  await copyFile(fromPath, `gestion-de-seguros/${toPath}`, {toPathBaseDir: BaseDirectory.Document});
 }

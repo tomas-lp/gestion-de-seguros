@@ -2,18 +2,18 @@ import { useEffect, useState } from 'react';
 import ClientSearch from '../components/ClientSearch';
 import ServiceInfo from '../components/ServiceInfo';
 import ServiceSelection from '../components/ServiceSelection';
-import { createFile } from '../utils/data';
-import { obtenerServiciosCliente } from '../data/servicios';
 
 export default function Home() {
   const [cliente, setCliente] = useState(null);
   const [servicio, setServicio] = useState(null);
 
   async function test() {
-    console.log('Hey!');
+    // selectFileToCopy();
   }
 
-  useEffect(() => {test()},[])
+  useEffect(() => {
+    test();
+  }, []);
 
   useEffect(() => {
     setServicio(null);
@@ -39,7 +39,9 @@ export default function Home() {
           </div>
         )}
 
-        {cliente && servicio && <ServiceInfo servicio={servicio} />}
+        {cliente && servicio && (
+          <ServiceInfo cliente={cliente} servicio={servicio} />
+        )}
 
         {cliente && !servicio && (
           <div className='h-full w-1/3 flex flex-col justify-center items-center bg-app-border rounded-md p-4'>
