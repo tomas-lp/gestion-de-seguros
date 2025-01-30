@@ -46,6 +46,7 @@ export default function ServiceSelection({ cliente, servicio, setServicio }) {
         <div className='flex flex-col space-y-4 flex-grow overflow-auto'>
           {listaServicios.map((servicioLista) => (
             <ServiceCard
+              key={servicioLista.id}
               servicio={servicioLista}
               seleccionado={servicioLista.id === servicio?.id}
               onClick={() => setServicio(servicioLista)}
