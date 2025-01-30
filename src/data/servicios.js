@@ -2,10 +2,6 @@ import { readJSON, writeJSON, fileExists, createFile } from '../utils/data';
 
 export const obtenerServiciosCliente = async (idCliente) => {
   try {
-    if (!(await fileExists(`${idCliente}`))) {
-      return { error: 'El cliente no existe' };
-    }
-
     if (!(await fileExists(`${idCliente}/servicios.json`))) {
       //Si el archivo no existe, se crea vacio.
       await createFile(`${idCliente}/servicios.json`);
@@ -25,10 +21,6 @@ export const agregarServicio = async (
   infoServicio
 ) => {
   try {
-    if (!(await fileExists(`${idCliente}`))) {
-      return { error: 'El cliente no existe' };
-    }
-
     if (!(await fileExists(`${idCliente}/servicios.json`))) {
       //Si el archivo no existe, se crea vacio.
       await createFile(`${idCliente}/servicios.json`);
@@ -64,10 +56,6 @@ export const actualizarServicio = async (
   infoServicio
 ) => {
   try {
-    if (!(await fileExists(`${idCliente}`))) {
-      return { error: 'El cliente no existe' };
-    }
-
     if (!(await fileExists(`${idCliente}/servicios.json`))) {
       //Si el archivo no existe, se crea vacio.
       await createFile(`${idCliente}/servicios.json`);

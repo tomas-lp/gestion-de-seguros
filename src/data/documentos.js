@@ -3,11 +3,7 @@ import { readJSON, writeJSON, fileExists, createFile } from '../utils/data';
 export const obtenerDocumentosServicio = async (idCliente, idServicio) => {
   try {
     if (!(await fileExists(`${idCliente}`))) {
-      return console.log('El cliente no existe');
-    }
-
-    if (!(await fileExists(`${idCliente}/${idServicio}`))) {
-      return { error: 'El servicio no existe' };
+      return { error: 'El cliente no existe' };
     }
 
     if (!(await fileExists(`${idCliente}/${idServicio}/documentos.json`))) {
@@ -33,11 +29,7 @@ export const agregarDocumento = async (
 ) => {
   try {
     if (!(await fileExists(`${idCliente}`))) {
-      return console.log('El cliente no existe');
-    }
-
-    if (!(await fileExists(`${idCliente}/${idServicio}`))) {
-      return { error: 'El servicio no existe' };
+      return { error: 'El cliente no existe' };
     }
 
     if (!(await fileExists(`${idCliente}/${idServicio}/documentos.json`))) {
@@ -79,11 +71,7 @@ export const actualizarDocumento = async (
 ) => {
   try {
     if (!(await fileExists(`${idCliente}`))) {
-      return console.log('El cliente no existe');
-    }
-
-    if (!(await fileExists(`${idCliente}/${idServicio}`))) {
-      return { error: 'El servicio no existe' };
+      return { error: 'El cliente no existe' };
     }
 
     if (!(await fileExists(`${idCliente}/${idServicio}/documentos.json`))) {
