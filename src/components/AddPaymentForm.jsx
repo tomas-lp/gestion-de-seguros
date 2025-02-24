@@ -12,7 +12,7 @@ export default function AddPaymentForm({ close, cliente, servicio }) {
       return console.log('Faltan campos por llenar');
     }
     
-    const { error } = await agregarPago(cliente, servicio, anio, mes);
+    const { error } = await agregarPago(cliente, servicio, parseInt(anio), parseInt(mes));
 
     if (error) {
       return console.log(error);
