@@ -53,7 +53,7 @@ export default function ServiceInfo({ cliente, servicio }) {
       });
 
       const pagosOrdenadosDesc = [...pagosOrdenados].reverse();
-      
+
       setPagos(pagosOrdenadosDesc);
     }
   };
@@ -81,7 +81,7 @@ export default function ServiceInfo({ cliente, servicio }) {
         <span className='text-app-primary font-semibold text-lg'>
           Información del servicio
         </span>
-        <div className='flex flex-col space-y-2'>
+        <div className='flex flex-col space-y-2 max-h-[50%] overflow-hidden'>
           <span className='text-app-primary font-medium text-base select-none'>
             Documentación
           </span>
@@ -92,25 +92,26 @@ export default function ServiceInfo({ cliente, servicio }) {
             <Upload className='w-4' />
             Agregar Documento
           </button>
-
-          {documentos.map((documentoLista) => (
-            <div key={documentoLista.id} className='flex flex-row space-x-2'>
-              <button
-                className='flex items-center w-full justify-center border-2 border-app-primary text-xs text-app-primary font-medium py-2 px-6 rounded-md gap-2 hover:bg-app-primary hover:text-app-background capitalize'
-                onClick={() => handleAbrirDocumento(documentoLista.id)}
-              >
-                <FileText className='w-4' />
-                {documentoLista.tipo}
-              </button>
-              <button
-                className='flex items-center w-fit justify-center text-xs text-app-primary font-medium py-2 px-6 rounded-md gap-2 hover:bg-app-border'
-                onClick={() => handleActualizarDocumento(documentoLista.id)}
-              >
-                <Upload className='w-4' />
-                Actualizar
-              </button>
-            </div>
-          ))}
+          <div className='flex flex-col space-y-2 overflow-auto'>
+            {documentos.map((documentoLista) => (
+              <div key={documentoLista.id} className='flex flex-row space-x-2'>
+                <button
+                  className='flex items-center w-full justify-center border-2 border-app-primary text-xs text-app-primary font-medium py-2 px-6 rounded-md gap-2 hover:bg-app-primary hover:text-app-background capitalize'
+                  onClick={() => handleAbrirDocumento(documentoLista.id)}
+                >
+                  <FileText className='w-4' />
+                  {documentoLista.tipo}
+                </button>
+                <button
+                  className='flex items-center w-fit justify-center text-xs text-app-primary font-medium py-2 px-6 rounded-md gap-2 hover:bg-app-border'
+                  onClick={() => handleActualizarDocumento(documentoLista.id)}
+                >
+                  <Upload className='w-4' />
+                  Actualizar
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className='flex flex-grow flex-col space-y-2 overflow-hidden'>

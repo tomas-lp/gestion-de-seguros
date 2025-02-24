@@ -72,7 +72,8 @@ export default function ClientSearch({ cliente, setCliente }) {
         <div className='flex flex-col justify-start space-y-2 flex-grow overflow-auto'>
           <div className='flex flex-col justify-start border border-app-border rounded-md space-y-4 w-full h-full overflow-auto'>
             <div className='flex flex-col overflow-auto'>
-              {listaFiltrada.map((clienteLista) => (
+              {[...listaFiltrada.slice(0, 30)].reverse().map((clienteLista) => (
+                // Se limita a 30 clientes para evitar que la lista sea muy larga.
                 <button
                   key={clienteLista.id}
                   className={`text-base font-normal border-b border-app-border p-3 cursor-pointer ${
