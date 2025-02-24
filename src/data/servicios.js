@@ -32,7 +32,7 @@ export const agregarServicio = async (
     let nuevoid = 0;
 
     if (servicios.length > 0) {
-      nuevoid = servicios.length;
+      nuevoid = servicios[servicios.length - 1] + 1; //Si ya existen servicios, el nuevo tendra la id siguiente al ultimo.
     }
 
     const nuevoServicio = {
@@ -64,16 +64,21 @@ export const actualizarServicio = async (
 
     const servicios = await readJSON(`${idCliente}/servicios.json`);
 
-    if (!servicios[idServicio]) {
+    const actualizar = servicios.find((servicio, i) => {
+      if (servicio.id === idServicio) {
+        const servicioActualizado = {
+          ...servicios[i],
+          ...infoServicio,
+        };
+
+        servicios[i] = servicioActualizado;
+        return true;
+      }
+    });
+
+    if (!actualizar) {
       return { error: 'El servicio no existe' };
     }
-
-    const servicioActualizado = {
-      ...servicios[idServicio],
-      ...infoServicio,
-    };
-
-    servicios[idServicio] = servicioActualizado;
 
     await writeJSON(`${idCliente}/servicios.json`, servicios);
     return { error: null };

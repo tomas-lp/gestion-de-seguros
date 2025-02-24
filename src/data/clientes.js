@@ -26,7 +26,7 @@ export const agregarCliente = async (nombre, apellido, documento) => {
     let nuevoid = 0;
 
     if (clientes.length > 0) {
-      nuevoid = clientes.length;
+      nuevoid = clientes[clientes.length - 1].id + 1; //Si ya existen clientes, el nuevo tendra la id siguiente al ultimo.
     }
 
     const nuevoCliente = {
@@ -54,9 +54,9 @@ export const actualizarCliente = async (id, nombre, apellido, documento) => {
 
     const clientes = await readJSON('clientes.json');
 
-    if (!clientes[id]) {
-      return { error: 'El cliente no existe.' };
-    }
+    // if (!clientes[id]) {
+    //   return { error: 'El cliente no existe.' };
+    // }
 
     const clienteActualizado = {
       id: id,
@@ -65,7 +65,16 @@ export const actualizarCliente = async (id, nombre, apellido, documento) => {
       documento: documento,
     };
 
-    clientes[id] = clienteActualizado;
+    const actualizar = clientes.find((cliente, i) => {
+      if (cliente.id === id) {
+        clientes[i] = clienteActualizado;
+        return true;
+      }
+    });
+
+    if (!actualizar) {
+      return { error: 'El cliente no existe.' };
+    }
 
     await writeJSON('clientes.json', clientes);
     return { error: null };
