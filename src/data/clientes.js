@@ -1,13 +1,14 @@
-import { readJSON, writeJSON, fileExists } from '../utils/data';
+import { readJSON, writeJSON, fileExists, createFile } from '../utils/data';
 
 export const obtenerClientes = async () => {
   try {
-    if (!(await fileExists('clientes.json'))) {
+    if (!(await fileExists('clientes/clientes.json'))) {
       //Si el archivo no existe, se crea uno vacio.
-      await writeJSON('clientes.json', []);
+      await createFile('clientes/clientes.json');
+      await writeJSON('clientes/clientes.json', []);
     }
 
-    const clientes = await readJSON('clientes.json');
+    const clientes = await readJSON('clientes/clientes.json');
     return { clientes: clientes, error: null };
   } catch (error) {
     return { error: error };
@@ -16,12 +17,13 @@ export const obtenerClientes = async () => {
 
 export const agregarCliente = async (nombre, apellido, documento) => {
   try {
-    if (!(await fileExists('clientes.json'))) {
+    if (!(await fileExists('clientes/clientes.json'))) {
       //Si el archivo no existe, se crea uno vacio.
-      await writeJSON('clientes.json', []);
+      await createFile('clientes/clientes.json');
+      await writeJSON('clientes/clientes.json', []);
     }
 
-    const clientes = await readJSON('clientes.json');
+    const clientes = await readJSON('clientes/clientes.json');
 
     let nuevoid = 0;
 
@@ -38,7 +40,7 @@ export const agregarCliente = async (nombre, apellido, documento) => {
 
     clientes.push(nuevoCliente);
 
-    await writeJSON('clientes.json', clientes);
+    await writeJSON('clientes/clientes.json', clientes);
     return { error: null };
   } catch (error) {
     return { error: error };
@@ -47,12 +49,13 @@ export const agregarCliente = async (nombre, apellido, documento) => {
 
 export const actualizarCliente = async (id, nombre, apellido, documento) => {
   try {
-    if (!(await fileExists('clientes.json'))) {
+    if (!(await fileExists('clientes/clientes.json'))) {
       //Si el archivo no existe, se crea uno vacio
-      await writeJSON('clientes.json', []);
+      await createFile('clientes/clientes.json');
+      await writeJSON('clientes/clientes.json', []);
     }
 
-    const clientes = await readJSON('clientes.json');
+    const clientes = await readJSON('clientes/clientes.json');
 
     // if (!clientes[id]) {
     //   return { error: 'El cliente no existe.' };
@@ -76,7 +79,7 @@ export const actualizarCliente = async (id, nombre, apellido, documento) => {
       return { error: 'El cliente no existe.' };
     }
 
-    await writeJSON('clientes.json', clientes);
+    await writeJSON('clientes/clientes.json', clientes);
     return { error: null };
   } catch (error) {
     return { error: error };

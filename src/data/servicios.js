@@ -2,13 +2,13 @@ import { readJSON, writeJSON, fileExists, createFile } from '../utils/data';
 
 export const obtenerServiciosCliente = async (idCliente) => {
   try {
-    if (!(await fileExists(`${idCliente}/servicios.json`))) {
+    if (!(await fileExists(`clientes/${idCliente}/servicios/servicios.json`))) {
       //Si el archivo no existe, se crea vacio.
-      await createFile(`${idCliente}/servicios.json`);
-      await writeJSON(`${idCliente}/servicios.json`, []);
+      await createFile(`clientes/${idCliente}/servicios/servicios.json`);
+      await writeJSON(`clientes/${idCliente}/servicios/servicios.json`, []);
     }
 
-    const servicios = await readJSON(`${idCliente}/servicios.json`);
+    const servicios = await readJSON(`clientes/${idCliente}/servicios/servicios.json`);
     return { servicios: servicios, error: null };
   } catch (error) {
     return { error: error };
@@ -21,13 +21,13 @@ export const agregarServicio = async (
   infoServicio
 ) => {
   try {
-    if (!(await fileExists(`${idCliente}/servicios.json`))) {
+    if (!(await fileExists(`clientes/${idCliente}/servicios/servicios.json`))) {
       //Si el archivo no existe, se crea vacio.
-      await createFile(`${idCliente}/servicios.json`);
-      await writeJSON(`${idCliente}/servicios.json`, []);
+      await createFile(`clientes/${idCliente}/servicios/servicios.json`);
+      await writeJSON(`clientes/${idCliente}/servicios/servicios.json`, []);
     }
 
-    const servicios = await readJSON(`${idCliente}/servicios.json`);
+    const servicios = await readJSON(`clientes/${idCliente}/servicios/servicios.json`);
 
     let nuevoid = 0;
 
@@ -43,7 +43,7 @@ export const agregarServicio = async (
 
     servicios.push(nuevoServicio);
 
-    await writeJSON(`${idCliente}/servicios.json`, servicios);
+    await writeJSON(`clientes/${idCliente}/servicios/servicios.json`, servicios);
     return { error: null };
   } catch (error) {
     return { error: error };
@@ -56,13 +56,13 @@ export const actualizarServicio = async (
   infoServicio
 ) => {
   try {
-    if (!(await fileExists(`${idCliente}/servicios.json`))) {
+    if (!(await fileExists(`clientes/${idCliente}/servicios/servicios.json`))) {
       //Si el archivo no existe, se crea vacio.
-      await createFile(`${idCliente}/servicios.json`);
-      await writeJSON(`${idCliente}/servicios.json`, []);
+      await createFile(`clientes/${idCliente}/servicios/servicios.json`);
+      await writeJSON(`clientes/${idCliente}/servicios/servicios.json`, []);
     }
 
-    const servicios = await readJSON(`${idCliente}/servicios.json`);
+    const servicios = await readJSON(`clientes/${idCliente}/servicios/servicios.json`);
 
     const actualizar = servicios.find((servicio, i) => {
       if (servicio.id === idServicio) {
@@ -80,7 +80,7 @@ export const actualizarServicio = async (
       return { error: 'El servicio no existe' };
     }
 
-    await writeJSON(`${idCliente}/servicios.json`, servicios);
+    await writeJSON(`clientes/${idCliente}/servicios/servicios.json`, servicios);
     return { error: null };
   } catch (error) {
     return { error: error };
