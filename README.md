@@ -1,7 +1,12 @@
-# Tauri + React
+## Hola! 😉
+Este repositorio contiene el código fuente de la **App** de **Gestion de Seguros**.
 
-This template should help get you started developing with Tauri and React in Vite.
+El proyecto está creado utilizando **React** y **Tauri**.
+## Comandos básicos 💻
 
-## Recommended IDE Setup
+Se ejecutan desde una terminal, en la raíz del proyecto:
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+| Comando                   | Efecto                                           |
+| :------------------------ | :----------------------------------------------- |
+| `pnpm install`            | Instala las dependencias necesarias              |
+| `pnpm tauri dev`          | Lanza la app                                     |
