@@ -10,6 +10,13 @@ import * as path from '@tauri-apps/api/path';
 import { create, copyFile } from '@tauri-apps/plugin-fs';
 import { open } from '@tauri-apps/plugin-dialog';
 
+export async function initAppDirectory() {
+  const appDirExists = await exists('gestion-de-seguros', { baseDir: BaseDirectory.Document });
+  if (!appDirExists) {
+    await mkdir('gestion-de-seguros', { baseDir: BaseDirectory.Document });
+  }
+}
+
 export async function readJSON(fileName) {
   try {
     const content = await readTextFile(`gestion-de-seguros/${fileName}`, {

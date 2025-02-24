@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    segurosapp_lib::run()
+    seguros_lib::run()
 }

@@ -2,17 +2,18 @@ import { useEffect, useState } from 'react';
 import ClientSearch from '../components/ClientSearch';
 import ServiceInfo from '../components/ServiceInfo';
 import ServiceSelection from '../components/ServiceSelection';
+import { initAppDirectory } from '../utils/data';
 
 export default function Home() {
   const [cliente, setCliente] = useState(null);
   const [servicio, setServicio] = useState(null);
 
-  async function test() {
-    // selectFileToCopy();
+  async function init() {
+    await initAppDirectory();
   }
 
   useEffect(() => {
-    test();
+    init();
   }, []);
 
   useEffect(() => {
