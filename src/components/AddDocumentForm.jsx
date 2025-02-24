@@ -7,35 +7,43 @@ export default function AddDocumentForm({ close, cliente, servicio }) {
   const [documento, setDocumento] = useState(null);
   const [tipoDocumento, setTipoDocumento] = useState('poliza');
   const [otroTipoDocumento, setOtroTipoDocumento] = useState('');
+  const [fileError, setFileError] = useState(false);
+  const [dataError, setDataError] = useState(false);
 
   const handleSelectFile = async () => {
     setDocumento(await selectFileToCopy());
   };
 
   const handleSave = async () => {
+    if (!documento) {
+      setFileError(true);
+      return console.log('Ningun documento seleccionado');
+    }
+
+    if (tipoDocumento === 'otro' && otroTipoDocumento === '') {
+      setDataError(true);
+      return console.log('Falta el tipo de documento');
+    }
+
     let infoDocumento = {};
     let tipo = '';
-    
+
     if (tipoDocumento === 'otro') {
-      tipo = otroTipoDocumento.trim().replaceAll(' ','-').toLowerCase();
+      tipo = otroTipoDocumento.trim().replaceAll(' ', '-').toLowerCase();
     } else {
       tipo = tipoDocumento;
     }
 
-    if (documento) {
-      const { error } = await agregarDocumento(
-        cliente,
-        servicio,
-        documento,
-        tipo,
-        infoDocumento
-      );
-  
-      if (!error) {
-        close();
-      }
-    } else {
-      console.log('Ningun documento seleccionado');
+    const { error } = await agregarDocumento(
+      cliente,
+      servicio,
+      documento,
+      tipo,
+      infoDocumento
+    );
+
+    if (!error) {
+      close();
     }
   };
 
@@ -56,7 +64,8 @@ export default function AddDocumentForm({ close, cliente, servicio }) {
           <button
             name='documento'
             id='documento'
-            className='flex items-center justify-center gap-2 w-full text-app-secondary p-3 bg-app-background border-2 border-dashed border-app-border rounded-md hover:bg-app-border overflow-hidden whitespace-nowrap'
+            className={`flex items-center justify-center gap-2 w-full text-app-secondary p-3 bg-app-background border-2 border-dashed border-app-border rounded-md hover:bg-app-border overflow-hidden whitespace-nowrap ${
+              fileError && !documento && 'border-red-500'}`}
             onClick={handleSelectFile}
           >
             <Upload className='w-4' />
@@ -104,7 +113,7 @@ export default function AddDocumentForm({ close, cliente, servicio }) {
               type='text'
               placeholder='Ingrese el tipo de documento...'
               autoComplete='off'
-              className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+              className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && otroTipoDocumento === '' && 'border-red-500'}`}
               value={otroTipoDocumento}
               onChange={(e) => setOtroTipoDocumento(e.target.value)}
             />

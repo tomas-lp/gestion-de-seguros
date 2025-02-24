@@ -6,6 +6,7 @@ export default function AddClientForm({ close }) {
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');
   const [documento, setDocumento] = useState('');
+  const [dataError, setDataError] = useState(false);
 
   useEffect(() => {
     if (documento.length > 8) {
@@ -14,6 +15,11 @@ export default function AddClientForm({ close }) {
   }, [documento]);
 
   const handleSave = async () => {
+    if (nombre === '' || apellido === '' || documento === '') {
+      setDataError(true);
+      return console.log('Faltan datos');
+    }
+
     const { error } = await agregarCliente(nombre, apellido, documento);
     
     if (!error) {
@@ -43,7 +49,7 @@ export default function AddClientForm({ close }) {
             type='text'
             placeholder='Juan Pablo'
             autoComplete='off'
-            className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+            className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && nombre === '' && 'border-red-500'}`}
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
           />
@@ -58,7 +64,7 @@ export default function AddClientForm({ close }) {
             type='text'
             placeholder='Perez Gonzalez'
             autoComplete='off'
-            className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+            className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && apellido === '' && 'border-red-500'}`}
             value={apellido}
             onChange={(e) => setApellido(e.target.value)}
           />
@@ -74,7 +80,7 @@ export default function AddClientForm({ close }) {
             placeholder='12345678'
             maxLength={2}
             autoComplete='off'
-            className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+            className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && documento === '' && 'border-red-500'}`}
             value={documento}
             onChange={(e) => setDocumento(e.target.value)}
           />

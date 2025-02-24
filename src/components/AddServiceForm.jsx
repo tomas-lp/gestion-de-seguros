@@ -10,8 +10,16 @@ export default function AddServiceForm({ close, cliente }) {
   const [contratoDesde, setContratoDesde] = useState(
     new Date().toISOString().substring(0, 10)
   );
+  const [dataError, setDataError] = useState(false);
 
   const handleSave = async () => {
+    if (tipoServicio === 'automovil' || tipoServicio === 'motocicleta') {
+      if (dominio === '' || marca === '' || modelo === '') {
+        setDataError(true);
+        return console.log('Faltan campos por llenar');
+      }
+    }
+
     let infoServicio = {};
     if (tipoServicio === 'automovil' || tipoServicio === 'motocicleta') {
       infoServicio = {
@@ -75,7 +83,7 @@ export default function AddServiceForm({ close, cliente }) {
                 type='text'
                 placeholder='Ej: ABC123'
                 autoComplete='off'
-                className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+                className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && dominio === '' && 'border-red-500'}`}
                 value={dominio}
                 onChange={(e) => setDominio(e.target.value)}
               />
@@ -90,7 +98,7 @@ export default function AddServiceForm({ close, cliente }) {
                 type='text'
                 placeholder='Ej: Honda'
                 autoComplete='off'
-                className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+                className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && marca === '' && 'border-red-500'}`}
                 value={marca}
                 onChange={(e) => setMarca(e.target.value)}
               />
@@ -105,7 +113,7 @@ export default function AddServiceForm({ close, cliente }) {
                 type='text'
                 placeholder='Ej: Fit'
                 autoComplete='off'
-                className='w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary'
+                className={`w-full text-app-primary p-3 bg-app-background border border-app-border rounded-md placeholder:text-app-secondary ${dataError && modelo === '' && 'border-red-500'}`}
                 value={modelo}
                 onChange={(e) => setModelo(e.target.value)}
               />
