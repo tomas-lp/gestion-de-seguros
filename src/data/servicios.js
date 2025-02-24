@@ -32,7 +32,7 @@ export const agregarServicio = async (
     let nuevoid = 0;
 
     if (servicios.length > 0) {
-      nuevoid = servicios[servicios.length - 1] + 1; //Si ya existen servicios, el nuevo tendra la id siguiente al ultimo.
+      nuevoid = servicios[servicios.length - 1].id + 1; //Si ya existen servicios, el nuevo tendra la id siguiente al ultimo.
     }
 
     const nuevoServicio = {
